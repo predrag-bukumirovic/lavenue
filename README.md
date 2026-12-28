@@ -14,4 +14,4 @@ Prezentacioni sajt salona. Next.js (statički export), Sass moduli, Lucide ikoni
 
 ## Objava
 
-U Settings > Pages izaberi Source: GitHub Actions. Svaki push na `main` objavljuje sajt.
+Poveži repozitorijum na Vercel (Add New > Project). Svaki push na `main` objavljuje sajt.

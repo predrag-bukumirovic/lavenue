@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-// Na GitHub Pages sajt živi u podfolderu (/ime-repozitorijuma).
+// Potrebno samo ako sajt živi u podfolderu.
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 const nextConfig: NextConfig = {
