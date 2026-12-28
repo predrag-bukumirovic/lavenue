@@ -1,0 +1,26 @@
+$ink: #2e2721;
+$ink-soft: #6a5f55;
+$paper: #ffffff;
+$mist: #f4f3f1;
+$line: #dedad4;
+$champagne: #e8dac3;
+$bronze: #7d6343;
+$cocoa: #2b1f15;
+
+$sans: "Onest Variable", system-ui, sans-serif;
+$serif: "Bodoni Moda Variable", "Bodoni 72", Didot, serif;
+
+$gutter: clamp(20px, 4.7vw, 68px);
+$section: clamp(88px, 12vw, 176px);
+
+@mixin up($w) { @media (min-width: $w) { @content; } }
+
+@mixin display {
+  margin: 0;
+  font-weight: 550;
+  font-size: clamp(2.5rem, 6vw, 5.25rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  em { font-family: $serif; font-weight: 450; font-style: italic; letter-spacing: -0.03em; font-size: 1.06em; }
+}
