@@ -1,11 +1,11 @@
-import { Armchair, CalendarCheck, MessageCircle, Sparkles } from "lucide-react";
+import { Armchair, CalendarCheck, MousePointerClick, Sparkles } from "lucide-react";
 import { asset } from "@/content/asset";
 import { Lines } from "./Lines";
 import s from "./Visit.module.scss";
 
 const steps = [
-  { icon: MessageCircle, title: "Pišeš nam", text: "Pošalji poruku na Instagramu i reci šta želiš da uradiš." },
-  { icon: CalendarCheck, title: "Biramo termin", text: "Dogovorimo dan i sat koji ti odgovaraju." },
+  { icon: MousePointerClick, title: "Biraš tretman", text: "Pogledaj cene i trajanje, pa izaberi šta ti treba." },
+  { icon: CalendarCheck, title: "Zakazuješ online", text: "Slobodne termine vidiš na SrediMe, u bilo koje doba dana." },
   { icon: Armchair, title: "Dolaziš", text: "Pre početka prođemo kroz želje i odgovorimo na pitanja." },
   { icon: Sparkles, title: "Izlaziš drugačija", text: "Uz savet kako da rezultat potraje kod kuće." },
 ];
@@ -14,8 +14,8 @@ export function Visit() {
   return (
     <section id="dolazak" className={s.visit}>
       <div className={s.head}>
-        <Lines lines={["Od poruke", <>do <em>ogledala.</em></>]} />
-        <p>Četiri koraka, bez čekanja na telefonu.</p>
+        <Lines lines={["Od klika", <>do <em>ogledala.</em></>]} />
+        <p>Četiri koraka, bez pozivanja telefonom.</p>
       </div>
       <div className={s.stage}>
         <svg className={s.road} viewBox="0 0 1260 900" fill="none" aria-hidden>

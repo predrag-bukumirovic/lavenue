@@ -3,6 +3,7 @@ import { Hero } from "@/components/Hero";
 import { Visit } from "@/components/Visit";
 import { Services } from "@/components/Services";
 import { Ethos } from "@/components/Ethos";
+import { Family } from "@/components/Family";
 import { Contact } from "@/components/Contact";
 import { site } from "@/content/site";
 
@@ -16,9 +17,10 @@ export default function Home() {
         <Visit />
         <Services />
         <Ethos />
+        <Family />
       </main>
       <Contact />
-      {site.isDraft && <p className="draft">Radna verzija: primeri usluga i slika</p>}
+      {site.isDraft && <p className="draft">Radna verzija: slike su primeri</p>}
     </>
   );
 }

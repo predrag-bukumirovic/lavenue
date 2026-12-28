@@ -9,7 +9,7 @@
   p { max-width: 32ch; margin: 24px auto 0; color: #bdb9b5; font-size: .9375rem; }
   a:focus-visible { outline-color: $paper; }
   dl { display: grid; gap: 16px; margin: 48px 0 0; padding-top: 32px; border-top: 1px solid rgba($paper, .7); text-align: left; > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; } }
-  dt { display: flex; align-items: center; gap: 10px; color: #bdb9b5; } dd { margin: 0; } }
+  dt { display: flex; align-items: center; gap: 10px; color: #bdb9b5; } dd { margin: 0; span { display: block; text-align: right; } } }
 .write { display: inline-grid; justify-items: center; gap: 14px; margin-top: 40px; text-underline-offset: 5px;
   i { @include circle(80px); background: $paper; color: $ink; } &:hover i { transform: rotate(45deg); } }
 .base { display: grid; gap: 64px; padding: 64px $gutter 88px; @include up(900px) { min-height: 420px; align-content: space-between; }

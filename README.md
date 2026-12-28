@@ -8,6 +8,8 @@ Prezentacioni sajt salona. Next.js (statički export), Sass moduli, Lucide ikoni
 
 ## Izmena sadržaja
 
+Usluge i cene prate stranicu salona na SrediMe. Kada se tamo promene, izmeni i `site.ts`.
+
 - Tekstovi, usluge i kontakt: `src/content/site.ts`
 - Slike: `public/images` (zadrži ista imena ili promeni putanje u `site.ts`)
 - Kada su podaci pravi, postavi `isDraft: false`. To skida oznaku „Radna verzija“ i dozvoljava Google indeksiranje.

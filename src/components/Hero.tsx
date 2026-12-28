@@ -11,7 +11,7 @@ export function Hero() {
       <Silk className={s.silk} />
       <div className={s.copy}>
         <Lines as="h1" lines={[<><em>Lepota</em> ima</>, <>svoju <em>aveniju</em></>]} />
-        <p>L&rsquo;Avenue Beauty Concept. Uspori, uđi i prepusti se.</p>
+        <p>Kozmetički salon na Dorćolu. Uspori, uđi i prepusti se.</p>
       </div>
       <a className={s.cta} href={site.bookingUrl} target="_blank" rel="noreferrer">
         <span>Zakaži termin</span>

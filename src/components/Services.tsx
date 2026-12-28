@@ -1,8 +1,8 @@
 "use client";
 import { useRef } from "react";
-import { ArrowRight, CalendarHeart } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CalendarHeart } from "lucide-react";
 import { asset } from "@/content/asset";
-import { services, site, type Service } from "@/content/site";
+import { moreServices, services, site, type Service } from "@/content/site";
 import { Lines } from "./Lines";
 import s from "./Services.module.scss";
 
@@ -25,12 +25,12 @@ function Row({ service }: { service: Service }) {
         </div>
         <ul ref={strip} className={s.cards}>
           {service.items.map((item, i) => (
-            <li key={item} style={{ background: service.tint }}>
-              <a href={site.bookingUrl} target="_blank" rel="noreferrer" aria-label={`${item}, zakaži termin`}>
+            <li key={item.name} style={{ background: service.tint }}>
+              <a href={site.bookingUrl} target="_blank" rel="noreferrer" aria-label={`${item.name}, ${item.price} dinara, zakaži termin`}>
                 <span className={s.tag}>{name}</span>
                 <span className={s.icon}><CalendarHeart size={16} strokeWidth={1.5} aria-hidden /></span>
                 <span className={s.drop} data-shape={i % 3} style={{ backgroundImage: `url(${asset(service.drop)})` }} />
-                <strong>{item}</strong>
+                <span className={s.label}><strong>{item.name}</strong><small>{item.min} min<b>{item.price} RSD</b></small></span>
               </a>
             </li>
           ))}
@@ -46,6 +46,15 @@ export function Services() {
     <section id="usluge" className={s.services}>
       <Lines className={s.title} lines={["Izaberi", <em key="e">svoj ritual</em>]} />
       {services.map((x) => <Row key={x.photo} service={x} />)}
+      <div className={s.more}>
+        <Lines as="h3" lines={["Još", <em key="e">tretmana</em>]} />
+        <div>
+          <dl>
+            {moreServices.map((m) => <div key={m.name}><dt>{m.name}</dt><dd>{m.price} RSD</dd></div>)}
+          </dl>
+          <a href={site.bookingUrl} target="_blank" rel="noreferrer">Ceo cenovnik i slobodni termini <ArrowUpRight size={18} strokeWidth={1.5} aria-hidden /></a>
+        </div>
+      </div>
     </section>
   );
 }
