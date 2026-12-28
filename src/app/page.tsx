@@ -1,17 +1,11 @@
-import { Hero } from "@/components/Hero";
-import { Visit } from "@/components/Visit";
-import { Services } from "@/components/Services";
+import { Courses } from "@/components/Courses";
 import { Ethos } from "@/components/Ethos";
-import { Family } from "@/components/Family";
+import { Follow } from "@/components/Follow";
+import { Hero } from "@/components/Hero";
+import { Offer } from "@/components/Offer";
+import { Reasons } from "@/components/Reasons";
+import { Salon } from "@/components/Salon";
 
 export default function Home() {
-  return (
-    <>
-      <Hero />
-      <Visit />
-      <Services />
-      <Ethos />
-      <Family />
-    </>
-  );
+  return (<><Hero /><Reasons /><Courses /><Ethos /><Offer /><Salon /><Follow /></>);
 }

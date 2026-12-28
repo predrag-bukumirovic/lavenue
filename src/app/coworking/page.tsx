@@ -12,7 +12,7 @@ export default function Page() {
       <PageHero title={["L’Avenue", "Coworking"]} text="Radno mesto za beauty profesionalce, u salonu na Dorćolu." photo="/images/nokti.jpg" cta={{ href: profiles.coworking.url, label: "Pitaj za mesto" }} />
       <Split title={["Tvoji klijenti,", "naš prostor"]} photo="/images/sminka.jpg" flip>
         <p>Radiš samostalno, a ne želiš sama da otvaraš salon? Piši nam šta radiš i koliko dana ti treba, pa ćemo ti reći šta je slobodno.</p>
-        <a href={site.mapUrl} target="_blank" rel="noreferrer">{site.address}</a>
+        <a className="link" href={site.mapUrl} target="_blank" rel="noreferrer">{site.address}</a>
       </Split>
       <Steps
         title={["Kako do", "svog mesta"]}

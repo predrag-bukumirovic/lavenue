@@ -1,23 +1,16 @@
 @use "../styles/tokens" as *;
 
-.header { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: 12px $gutter; color: $paper; transition: background .3s, color .3s; }
-.solid { background: $paper; color: $ink; .pill { background: $mist; } }
-.logo { font: italic 500 1.75rem/1 $serif; letter-spacing: -.03em; text-decoration: none; @include up(860px) { flex: 1; } }
-.nav {
-  a { text-decoration: none; }
-  @media (max-width: 859px) {
-    position: fixed; inset: 68px 0 0; display: flex; flex-direction: column; padding: 32px $gutter; background: $paper; visibility: hidden; opacity: 0; transition: opacity .25s, visibility .25s;
-    a { padding: 12px 0; font-size: 2rem; font-weight: 550; letter-spacing: -.03em; border-bottom: 1px solid $line; }
-    &.open { visibility: visible; opacity: 1; }
-  }
-  @include up(860px) { display: flex; gap: clamp(18px, 2.4vw, 36px); font-size: .9375rem; a[aria-current] { text-decoration: underline; text-underline-offset: 5px; } a:hover { text-decoration: underline; text-underline-offset: 5px; } }
-}
-.pill { display: flex; align-items: center; height: 46px; border-radius: 99px; background: $paper; color: $ink;
-  a, button { display: flex; align-items: center; gap: 8px; height: 100%; padding: 0 18px; border: 0; background: none; text-decoration: none; font-size: .9375rem; cursor: pointer; }
-  button { padding: 0 16px 0 14px; border-radius: 0 99px 99px 0; position: relative;
-    &::before { content: ""; position: absolute; left: 0; height: 18px; border-left: 1px solid #bdb5ab; }
-    @include up(860px) { display: none; } }
-  @include up(860px) { margin-left: auto; }
-}
-@include up(860px) { .header { .nav + .pill { margin-left: 0; } &::after { content: none; } .pill { flex: 0 0 auto; } } .nav { flex: 0 0 auto; } }
-@include up(860px) { .header { display: grid; grid-template-columns: 1fr auto 1fr; } .pill { justify-self: end; } }
+.header { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: 12px $gutter; background: $paper; transition: transform .5s cubic-bezier(.65, 0, .15, 1), background .3s, color .3s; @include up(860px) { display: grid; grid-template-columns: 1fr auto 1fr; } &:focus-within { transform: none; } }
+.light { background: none; color: $paper; .pill { background: $paper; color: $ink; } .pill button::before { border-color: #bdb5ab; } }
+.away { transform: translateY(-110%); }
+.logo { font: italic 500 1.75rem/1 $serif; letter-spacing: -.03em; text-decoration: none; }
+.nav { a { text-decoration: none; }
+  @media (max-width: 859px) { position: fixed; inset: 70px 0 auto; height: calc(100dvh - 70px); display: flex; flex-direction: column; padding: 20px $gutter 32px; background: $paper; clip-path: inset(0 0 100% 0); visibility: hidden; overflow-y: auto; transition: clip-path .7s cubic-bezier(.76, 0, .18, 1), visibility .7s;
+    > a:not(.book) { padding: 11px 0; border-bottom: 1px solid $line; font-size: 2.125rem; font-weight: 550; letter-spacing: -.035em; line-height: 1.1; overflow: hidden; span { display: block; transform: translateY(120%); transition: transform .7s .15s cubic-bezier(.16, 1, .3, 1); } }
+    > a:first-child span { font-family: $serif; font-style: italic; font-weight: 480; font-size: 1.1em; }
+    &.open { clip-path: inset(0); visibility: visible; > a:not(.book) span { transform: none; } } }
+  @include up(860px) { display: flex; gap: clamp(18px, 2.4vw, 36px); font-size: .9375rem; span { background: linear-gradient(currentColor, currentColor) 100% 100% / 0 1px no-repeat; padding-bottom: 3px; transition: background-size .4s; } a:hover span, a[aria-current] span { background-size: 100% 1px; background-position: 0 100%; } } }
+.book { margin-top: auto; padding: 16px; border: 1px solid $ink; border-radius: 99px; text-align: center; font-weight: 500; @include up(860px) { display: none; } }
+.pill { display: flex; align-items: center; justify-self: end; height: 46px; border-radius: 99px; background: $ink; color: $paper; transition: background .3s, color .3s;
+  a, button { display: flex; align-items: center; height: 100%; padding: 0 24px; border: 0; background: none; text-decoration: none; font-size: .9375rem; font-weight: 500; cursor: pointer; }
+  button { position: relative; padding: 0 16px 0 14px; &::before { content: ""; position: absolute; left: 0; height: 18px; border-left: 1px solid rgba($paper, .4); } @include up(860px) { display: none; } } }

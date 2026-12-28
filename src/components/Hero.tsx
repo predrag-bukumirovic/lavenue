@@ -1,22 +1,23 @@
-import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 import { asset } from "@/content/asset";
-import { site } from "@/content/site";
+import { enrollHref } from "@/content/site";
+import { Arrow } from "./Arrow";
+import { HeroSlides } from "./HeroSlides";
 import { Lines } from "./Lines";
 import { Silk } from "./Silk";
 import s from "./Hero.module.scss";
 
 export function Hero() {
   return (
-    <section className={s.hero} data-hero="full" style={{ backgroundImage: `url(${asset("/images/svila.jpg")})` }}>
+    <section className={s.hero} data-hero style={{ backgroundImage: `url(${asset("/images/svila.jpg")})` }}>
       <Silk className={s.silk} />
+      <HeroSlides />
       <div className={s.copy}>
-        <Lines as="h1" lines={[<><em>Lepota</em> ima</>, <>svoju <em>aveniju</em></>]} />
-        <p>Kozmetički salon na Dorćolu. Uspori, uđi i prepusti se.</p>
+        <Lines as="h1" lines={[<><em>Nauči</em> da crtaš</>, <em key="l">lepotu</em>]} />
+        <Lines as="p" lines={["Edukacije iz trajne šminke, obrva i", "trepavica. L’Avenue Academy, Beograd."]} />
       </div>
-      <a className={s.cta} href={site.bookingUrl} target="_blank" rel="noreferrer">
-        <span>Zakaži termin</span>
-        <i><ArrowRight size={20} strokeWidth={1.6} aria-hidden /></i>
-      </a>
+      <Link className={s.cta} href={enrollHref}><span>Upiši edukaciju</span><Arrow /></Link>
+      <Link className={s.second} href="/usluge/">Dolaziš na tretman? Pogledaj salon</Link>
     </section>
   );
 }

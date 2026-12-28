@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Usluge i cene", description: "Tretma
 export default function Page() {
   return (
     <>
-      <PageHero title={["Usluge", "i cene"]} text="Izaberi šta te zanima. Uz svaki tretman piše koliko traje i koliko košta." />
+      <PageHero photo="/images/nega-lica.jpg" title={["Usluge", "i cene"]} text="Izaberi šta te zanima. Uz svaki tretman piše koliko traje i koliko košta." />
       <CategoryGrid />
     </>
   );

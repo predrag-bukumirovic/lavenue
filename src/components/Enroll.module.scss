@@ -1,0 +1,12 @@
+@use "../styles/tokens" as *;
+
+.wrap { display: grid; gap: 40px; padding: clamp(64px, 8vw, 120px) $gutter; background: #efcfcd center / cover; @include up(900px) { grid-template-columns: 1fr 1fr; } }
+.intro { h2 { @include display; font-size: clamp(3rem, 6.4vw, 6rem); } p { max-width: 34ch; margin: 24px 0 0; font-size: 1.125rem; } }
+.form { display: grid; gap: 28px; padding: 36px 22px; background: $night; color: $paper; @include up(600px) { padding: 52px 48px; }
+  fieldset { min-width: 0; margin: 0; padding: 0; border: 0; > div { display: flex; flex-wrap: wrap; gap: 8px; } } legend { margin-bottom: 12px; padding: 0; color: #c9c5c1; }
+  fieldset label { position: relative; cursor: pointer; span { display: block; padding: 11px 20px; border: 1px solid rgba($paper, .45); border-radius: 99px; font-size: .9375rem; transition: background .2s, color .2s; } input { position: absolute; opacity: 0; } input:checked + span { background: $paper; color: $ink; } input:focus-visible + span { outline: 2px solid $paper; outline-offset: 3px; } }
+  button { position: relative; display: flex; align-items: center; justify-content: center; min-height: 62px; padding: 8px 64px 8px 24px; border: 0; border-radius: 99px; background: $paper; color: $ink; font-weight: 500; line-height: 1.2; cursor: pointer; :global(.arrow) { position: absolute; right: 7px; } }
+  a, button { &:focus-visible { outline-color: $paper; } }
+  [role="status"] { p { margin: 0 0 12px; } &:empty { display: none; } } textarea { width: 100%; padding: 14px; border: 0; border-radius: 12px; font: inherit; } }
+.field { display: grid; gap: 10px; color: #c9c5c1; input, select { width: 100%; height: 54px; padding: 0 22px; border: 1px solid rgba($paper, .45); border-radius: 99px; background: transparent; color: $paper; font: inherit; font-size: 1rem; &:focus-visible { outline: 2px solid $paper; outline-offset: 2px; } } option { color: $ink; } }
+.wa { text-align: center; }

@@ -1,0 +1,7 @@
+@use "../styles/tokens" as *;
+
+.modes { padding: $section $gutter; background: $mist; h2 { @include display; }
+  > div { display: grid; gap: 16px; margin-top: clamp(40px, 5vw, 72px); @include up(760px) { grid-template-columns: 1fr 1fr; } }
+  a { position: relative; display: flex; flex-direction: column; min-height: 380px; padding: 32px 26px; background: $paper; border-radius: 14px; text-decoration: none; transition: background .4s, color .4s; @include up(900px) { min-height: 460px; padding: 44px; } &:hover { background: $night; color: $paper; :global(.arrow) { background: $paper; color: $ink; } } }
+  h3 { margin: 0; font: italic 480 clamp(2.375rem, 4vw, 3.75rem)/1 $serif; letter-spacing: -.04em; } ul { margin: 28px 0; padding: 0; list-style: none; font-size: 1.125rem; li { padding: 6px 0; } }
+  span { margin-top: auto; font-weight: 500; } :global(.arrow) { position: absolute; right: 26px; bottom: 24px; width: 60px; height: 60px; } }

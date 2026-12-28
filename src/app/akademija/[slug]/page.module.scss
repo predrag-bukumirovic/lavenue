@@ -1,0 +1,10 @@
+@use "../../../styles/tokens" as *;
+
+.top { display: grid; @include up(900px) { grid-template-columns: 1fr 1fr; min-height: 100svh; } }
+.art { display: grid; place-items: center; min-height: 104vw; padding-top: 68px; @include up(900px) { min-height: 0; } svg { width: 72%; } }
+.info { display: flex; flex-direction: column; justify-content: center; padding: 48px $gutter 64px; @include up(900px) { padding-top: 112px; }
+  h1 { @include display; font-size: clamp(2.75rem, 5.4vw, 5rem); text-transform: none; } > p { max-width: 38ch; margin: 24px 0 36px; font-size: 1.1875rem; line-height: 1.45; }
+  dl { margin: 0; border-top: 1px solid $line; > div { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid $line; } } dt { color: $ink-soft; } dd { margin: 0; font-weight: 500; } }
+.cta { position: relative; display: flex; align-items: center; justify-content: center; height: 62px; margin-top: 36px; border-radius: 99px; background: $ink; color: $paper; font-weight: 500; text-decoration: none; :global(.arrow) { position: absolute; right: 7px; background: $paper; color: $ink; } }
+.topics { display: grid; gap: 32px; padding: $section $gutter; background: $mist; @include up(900px) { grid-template-columns: 1fr 1.5fr; } h2 { @include display; font-size: clamp(3rem, 7vw, 6.5rem); }
+  ul { margin: 0; padding: 0; list-style: none; } li { padding: 22px 0; border-bottom: 1px solid #d5d2cf; font-size: clamp(1.25rem, 2.1vw, 1.75rem); letter-spacing: -.02em; line-height: 1.2; } p { margin: 28px 0 0; color: $ink-soft; } }

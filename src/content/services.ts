@@ -6,9 +6,6 @@ export type Category = {
   title: [string, string]; // drugi red je u kurzivu
   intro: string;
   photo: string;
-  tint: string; // boja kartica na početnoj
-  drop: string; // tekstura na karticama
-  featured: string[]; // nazivi tretmana na karticama početne strane
   groups: { name: string; extra?: boolean; rows: Row[] }[] /* extra: doplate i korekcije, ne ulaze u „cene od“ */;
   note?: string;
 };
@@ -21,9 +18,6 @@ export const categories: Category[] = [
     title: ["Tretmani", "lica"],
     intro: "Od čišćenja do dubinske hidratacije. Ako nisi sigurna šta ti treba, počni od besplatne konsultacije.",
     photo: "/images/nega-lica.jpg",
-    tint: "#efcfcd",
-    drop: "/images/kap-2.jpg",
-    featured: ["HydraFacial", "Higijenski tretman sa ultrazvučnim čišćenjem", "OXY JET tretman kiseonikom", "Dermapen", "Hemijski piling"],
     groups: [
       { name: "Čišćenje", rows: [
         ["Konsultacija", 20, 0, "Pogledamo kožu i dogovorimo šta ima smisla da radiš."],
@@ -53,9 +47,6 @@ export const categories: Category[] = [
     title: ["Trajna", "šminka"],
     intro: "Obrve, usne i eyeliner. Oblik i boju dogovaramo pre nego što počnemo.",
     photo: "/images/sminka.jpg",
-    tint: "#e6d9c8",
-    drop: "/images/kap-4.jpg",
-    featured: ["Puder obrve", "Microblading, japansko iscrtavanje", "HiBrows, kombinovana tehnika", "Lip Blush / Ombre lips", "Senčeni eyeliner"],
     groups: [
       { name: "Obrve", rows: [
         ["Puder obrve", 60, 23000, "Mek, osenčen izgled, kao da su obrve našminkane."],
@@ -81,9 +72,6 @@ export const categories: Category[] = [
     title: ["Obrve i", "trepavice"],
     intro: "Uredne obrve i podignute trepavice, bez trajne šminke.",
     photo: "/images/obrve.jpg",
-    tint: "#ecd6d0",
-    drop: "/images/kap-3.jpg",
-    featured: ["Korejski lash lift sa farbanjem", "Korejski brow lift", "Korejski combo sa farbanjem", "Lash lift sa farbanjem", "Farbanje i oblikovanje obrva"],
     groups: [
       { name: "Trepavice", rows: [
         ["Korejski lash lift sa farbanjem", 60, 3000, "Novija tehnika laminacije, uz negu dlake keratinom."],
@@ -110,9 +98,6 @@ export const categories: Category[] = [
     title: ["Manikir i", "pedikir"],
     intro: "Od manikira sa običnim lakom do izlivanja noktiju i ruskog pedikira.",
     photo: "/images/nokti.jpg",
-    tint: "#d9d0c5",
-    drop: "/images/kap-1.jpg",
-    featured: ["Manikir sa gel lakom", "Ruski pedikir i gel lak", "Ojačavanje rubber bazom", "Ojačavanje gelom", "Izlivanje gelom, S dužina"],
     groups: [
       { name: "Manikir", rows: [
         ["Manikir sa običnim lakom", 30, 700],
@@ -148,9 +133,6 @@ export const categories: Category[] = [
     title: ["Depilacija", "bez žurbe"],
     intro: "Vosak ili šećerna pasta, po izboru.",
     photo: "/images/kap-2.jpg",
-    tint: "#efcfcd",
-    drop: "/images/kap-2.jpg",
-    featured: [],
     groups: [
       { name: "Šećerna pasta", rows: [
         ["Brazilska depilacija, za dame", 30, 1500],
@@ -182,10 +164,7 @@ export const categories: Category[] = [
     slug: "masaze-i-telo",
     title: ["Masaže i", "telo"],
     intro: "Masaže lica, limfna drenaža, nega leđa i spray tan.",
-    photo: "/images/lice-osmeh.jpg",
-    tint: "#e6d9c8",
-    drop: "/images/kap-1.jpg",
-    featured: [],
+    photo: "/images/kap-4.jpg",
     groups: [
       { name: "Masaže", rows: [
         ["Relax masaža lica, vrata i dekoltea", 45, 2000],
@@ -202,8 +181,3 @@ export const categories: Category[] = [
 ];
 
 export const minPrice = (c: Category) => Math.min(...c.groups.filter((g) => !g.extra).flatMap((g) => g.rows.map((r) => r[2])).filter(Boolean));
-export const findRow = (c: Category, name: string) => {
-  const row = c.groups.flatMap((g) => g.rows).find((r) => r[0] === name);
-  if (!row) throw new Error(`Nema tretmana „${name}“ u ${c.slug}`);
-  return row;
-};

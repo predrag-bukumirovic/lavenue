@@ -1,0 +1,7 @@
+@use "../styles/tokens" as *;
+
+.wrap { overflow: hidden; padding: 40px 0; border-block: 1px solid $line;
+  > div { display: flex; width: max-content; animation: slide 38s linear infinite; } &:hover > div { animation-play-state: paused; }
+  ul { display: flex; margin: 0; padding: 0; list-style: none; } li { display: flex; align-items: center; gap: 20px; padding-right: 56px; font-size: clamp(1.5rem, 2.6vw, 2.25rem); letter-spacing: -.03em; white-space: nowrap; }
+  span { display: grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; svg { width: 66px; } } }
+@keyframes slide { to { transform: translateX(-50%); } }

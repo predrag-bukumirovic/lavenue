@@ -2,8 +2,8 @@
 
 .grid { display: grid; gap: 48px 20px; margin: 0; padding: clamp(56px, 8vw, 112px) $gutter; list-style: none; @include up(640px) { grid-template-columns: 1fr 1fr; } @include up(1000px) { grid-template-columns: repeat(3, 1fr); gap: 64px 24px; }
   a { position: relative; display: block; text-decoration: none; overflow: hidden; }
-  img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; }
+  a > div { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 14px; } img { width: 100%; height: 100%; object-fit: cover; }
   span { display: grid; gap: 4px; padding: 18px 60px 0 0; }
   strong { font-size: 1.625rem; font-weight: 400; letter-spacing: -.03em; line-height: 1.1; } em { font-family: $serif; font-weight: 480; font-size: 1.08em; }
   small { font-size: .9375rem; color: $ink-soft; }
-  i { @include circle(48px); position: absolute; right: 0; bottom: 2px; } a:hover i { transform: rotate(45deg); } }
+  :global(.arrow) { position: absolute; right: 0; bottom: 2px; } }

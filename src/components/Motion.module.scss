@@ -1,0 +1,10 @@
+@use "../styles/tokens" as *;
+
+.root { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; color: $paper; animation: failsafe 0s 7s forwards; > * { grid-area: 1 / 1; } }
+.root.live { animation: none; }
+@keyframes failsafe { to { visibility: hidden; } }
+.half { position: absolute; inset: 0 50% 0 0; background: #2f2e2d; + .half { inset: 0 0 0 calc(50% - 1px); } }
+.line, .mark { visibility: hidden; }
+.line { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba($paper, .5); transform-origin: top; }
+.count { position: relative; display: flex; gap: .06em; font: italic 480 clamp(8rem, 17vw, 15rem)/1 $serif; font-variant-numeric: lining-nums; > div { height: 1em; overflow: hidden; } b { display: block; height: 1em; font-weight: inherit; text-align: center; } }
+.mark { position: relative; overflow: hidden; padding: .1em .4em; background: #2f2e2d; font: italic 500 clamp(2.5rem, 5vw, 4rem)/1.15 $serif; letter-spacing: -.03em; span { display: block; } }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
+import { Arrow } from "@/components/Arrow";
 import { Lines } from "@/components/Lines";
 import { PageHero } from "@/components/PageHero";
 import { asset } from "@/content/asset";
@@ -18,7 +18,7 @@ const links = [
 export default function Page() {
   return (
     <>
-      <PageHero title={["Pogledaj", "radove"]} text="Prave slike naših klijentkinja, pre nego što izabereš tretman." />
+      <PageHero photo="/images/obrve.jpg" title={["Pogledaj", "radove"]} text="Prave slike naših klijentkinja, pre nego što izabereš tretman." />
       {works.length > 0 && (
         <ul className={s.grid}>{works.map((w) => <li key={w.src}><img src={asset(w.src)} alt={w.alt} loading="lazy" /></li>)}</ul>
       )}
@@ -27,7 +27,7 @@ export default function Page() {
           <a key={l.url} href={l.url} target="_blank" rel="noreferrer">
             <Lines lines={[l.title[0], <em key="e">{l.title[1]}</em>]} />
             <p>{l.text}<span>{l.label}</span></p>
-            <i><ArrowUpRight size={26} strokeWidth={1.25} aria-hidden /></i>
+            <Arrow dir="out" size={26} />
           </a>
         ))}
       </div>

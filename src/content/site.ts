@@ -8,7 +8,7 @@ export const site = {
   isDraft: true,
   name: "L'Avenue Beauty Concept",
   description:
-    "L'Avenue, kozmetički salon na Dorćolu: tretmani lica, trajna šminka, obrve i trepavice, manikir i pedikir. Tadeuša Košćuška 86, Beograd.",
+    "L'Avenue Academy i salon, Beograd: edukacije iz trajne šminke, obrva i trepavica, i tretmani na Dorćolu.",
   bookingUrl: "https://www.sredime.rs/beograd/salon-lavenue",
   lookbookUrl: "https://www.sredime.rs/lookbook/salon-lavenue",
   instagramUrl: "https://www.instagram.com/lavenue_beautyconcept/",
@@ -22,25 +22,21 @@ export const site = {
 };
 
 export const nav = [
-  { href: "/usluge/", label: "Usluge" },
-  { href: "/radovi/", label: "Radovi" },
-  { href: "/o-nama/", label: "O nama" },
   { href: "/akademija/", label: "Akademija" },
+  { href: "/usluge/", label: "Salon" },
+  { href: "/radovi/", label: "Radovi" },
   { href: "/coworking/", label: "Coworking" },
+  { href: "/o-nama/", label: "O nama" },
   { href: "/kontakt/", label: "Kontakt" },
 ];
 
+export const enrollHref = "/akademija/#prijava";
+
 export const profiles = {
-  academy: { url: "https://www.instagram.com/lavenueacademy_beograd/", handle: "@lavenueacademy_beograd" },
+  academy: { dm: "https://ig.me/m/lavenueacademy_beograd", url: "https://www.instagram.com/lavenueacademy_beograd/", handle: "@lavenueacademy_beograd" },
   coworking: { url: "https://www.instagram.com/lavenue.beograd.coworking/", handle: "@lavenue.beograd.coworking" },
   brows: { url: "https://www.instagram.com/j.di.brows/", handle: "@j.di.brows" },
 };
-
-export const family = [
-  { title: ["L’Avenue", "Academy"], text: "Grupne i individualne edukacije za one koji žele da se bave lepotom.", href: "/akademija/", label: "Više o akademiji" },
-  { title: ["L’Avenue", "Coworking"], text: "Radno mesto u salonu za beauty profesionalce.", href: "/coworking/", label: "Više o coworkingu" },
-  { title: ["J.Di", "Brows"], text: "Obrve i usne: pogledaj radove pre nego što zakažeš trajnu šminku.", href: "/radovi/", label: "Pogledaj radove" },
-];
 
 export const team = [
   { name: ["Jelena", "Divac"], role: "Master trajne šminke i edukator", text: "9 godina iskustva i više od 2.000 klijenata. Drži grupne i individualne edukacije.", skills: ["Trajna šminka", "Obrve", "Trepavice", "Spray tan"] },

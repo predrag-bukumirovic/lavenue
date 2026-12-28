@@ -2,6 +2,6 @@
 
 .grid { columns: 2; column-gap: 12px; margin: 0; padding: 64px $gutter 0; list-style: none; @include up(900px) { columns: 3; column-gap: 20px; } li { margin-bottom: 12px; break-inside: avoid; } img { width: 100%; border-radius: 14px; } }
 .links { padding: clamp(40px, 6vw, 88px) $gutter;
-  a { display: grid; grid-template-columns: 1fr auto; gap: 16px 24px; align-items: center; padding: 40px 0; border-bottom: 1px solid $line; text-decoration: none; @include up(900px) { grid-template-columns: 1.4fr 1fr auto; padding: 56px 0; } &:hover i { transform: rotate(45deg); } }
-  h2 { @include display; } i { @include circle(64px); }
+  a { display: grid; grid-template-columns: 1fr auto; gap: 16px 24px; align-items: center; padding: 40px 0; border-bottom: 1px solid $line; text-decoration: none; @include up(900px) { grid-template-columns: 1.4fr 1fr auto; padding: 56px 0; } }
+  h2 { @include display; } :global(.arrow) { width: 64px; height: 64px; }
   p { margin: 0; color: $ink-soft; @media (max-width: 899px) { grid-row: 2; grid-column: 1 / -1; } span { display: block; margin-top: 6px; color: $ink; font-weight: 500; text-decoration: underline; text-underline-offset: 5px; overflow-wrap: anywhere; } } }

@@ -6,7 +6,7 @@ export function Team() {
   return (
     <section className={s.team}>
       <Lines lines={["Ko te", <em key="e">dočekuje</em>]} />
-      <ul>
+      <ul data-rise>
         {team.map((t) => (
           <li key={t.name[1]}>
             <h3>{t.name[0]}<em>{t.name[1]}</em></h3>
