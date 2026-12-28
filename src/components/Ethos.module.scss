@@ -1,0 +1,16 @@
+@use "../styles/tokens" as *;
+
+.ethos { position: relative; padding: $section $gutter; background: $mist; overflow: clip; isolation: isolate; }
+.title { @include display; font-size: clamp(4.4rem, 13.2vw, 12.5rem); line-height: .94; letter-spacing: -.045em;
+  em { text-transform: uppercase; font-size: 1.04em; }
+  @include up(900px) { > :nth-child(1) { padding-left: 1.6em; } > :nth-child(2) { padding-left: .3em; } > :nth-child(3) { padding-left: 3.7em; } > :nth-child(4) { padding-left: 3.4em; } } }
+.link { display: inline-flex; align-items: center; gap: 14px; margin-top: 36px; line-height: 1.25; text-underline-offset: 4px;
+  i { @include circle; } &:hover i { transform: rotate(45deg); }
+  @include up(900px) { position: absolute; left: $gutter; top: calc(#{$section} + 27vw); margin: 0; } }
+.smears { width: 100%; mix-blend-mode: multiply; transform: rotate(-24deg) scale(1.1); margin: 24px 0;
+  @include up(900px) { position: absolute; z-index: -1; left: 8%; bottom: 2%; width: 42%; margin: 0; } }
+.points { display: grid; gap: 32px; margin: 0;
+  @include up(900px) { width: 50%; margin: 72px 0 0 auto; }
+  > div { display: grid; gap: 8px 24px; @include up(600px) { grid-template-columns: 1fr 1.2fr; } }
+  dt { display: flex; align-items: center; gap: 16px; font: italic 500 1.5rem/1.1 $serif; letter-spacing: -.02em; }
+  dd { margin: 0; color: $ink-soft; font-size: .9375rem; } }

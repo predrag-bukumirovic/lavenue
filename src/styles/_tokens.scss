@@ -1,11 +1,12 @@
-$ink: #2e2721;
-$ink-soft: #6a5f55;
+$ink: #3a3938;
+$ink-soft: #6e6b68;
 $paper: #ffffff;
-$mist: #f4f3f1;
-$line: #dedad4;
+$mist: #f4f4f4;
+$line: #dcdad8;
 $champagne: #e8dac3;
 $bronze: #7d6343;
 $cocoa: #2b1f15;
+$night: #232222;
 
 $sans: "Onest Variable", system-ui, sans-serif;
 $serif: "Bodoni Moda Variable", "Bodoni 72", Didot, serif;
@@ -17,10 +18,14 @@ $section: clamp(88px, 12vw, 176px);
 
 @mixin display {
   margin: 0;
-  font-weight: 550;
-  font-size: clamp(2.5rem, 6vw, 5.25rem);
-  line-height: 1;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
-  em { font-family: $serif; font-weight: 450; font-style: italic; letter-spacing: -0.03em; font-size: 1.06em; }
+  font-weight: 600;
+  font-size: clamp(2.375rem, 5vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  em { font-family: $serif; font-weight: 480; font-style: italic; letter-spacing: -0.045em; font-size: 1.14em; line-height: .9; text-transform: none; }
+}
+
+@mixin circle($size: 60px) {
+  display: grid; place-items: center; flex: none; width: $size; height: $size; border: 0; border-radius: 50%; background: $ink; color: $paper; transition: transform .35s, background .2s;
 }

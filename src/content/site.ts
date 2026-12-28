@@ -20,45 +20,51 @@ export const site = {
 export const nav = [
   { href: "#dolazak", label: "Dolazak" },
   { href: "#usluge", label: "Usluge" },
-  { href: "#galerija", label: "Galerija" },
+  { href: "#o-nama", label: "O nama" },
   { href: "#kontakt", label: "Kontakt" },
 ];
 
-export type Service = { name: string; text: string; image: string; items: string[] };
+export type Service = {
+  title: [string, string]; // drugi red je u kurzivu
+  photo: string;
+  tint: string; // boja kartica
+  drop: string; // tekstura na karticama
+  note: string;
+  items: string[];
+};
 
-// PRIMER: zameniti pravim uslugama
+// PRIMER: zameniti pravim uslugama i fotografijama
 export const services: Service[] = [
   {
-    name: "Nega lica",
-    text: "Tretman biramo prema tome kako se tvoja koža ponaša danas.",
-    image: "/images/usluga-1.jpg",
+    title: ["Nega", "lica"],
+    photo: "/images/nega-lica.jpg",
+    tint: "#efcfcd",
+    drop: "/images/kap-2.jpg",
+    note: "Tretman biramo prema tome kako se tvoja koža ponaša danas.",
     items: ["Čišćenje lica", "Hidratacija", "Masaža lica"],
   },
   {
-    name: "Nokti",
-    text: "Od prirodnog sjaja do boje koju si sačuvala na telefonu.",
-    image: "/images/usluga-2.jpg",
+    title: ["Nokti", "po meri"],
+    photo: "/images/nokti.jpg",
+    tint: "#d9d0c5",
+    drop: "/images/kap-4.jpg",
+    note: "Od prirodnog sjaja do boje koju si sačuvala na telefonu.",
     items: ["Manikir", "Gel lak", "Pedikir"],
   },
   {
-    name: "Obrve i trepavice",
-    text: "Oblik koji prati crte tvog lica i ostaje uredan između dva dolaska.",
-    image: "/images/usluga-3.jpg",
+    title: ["Obrve i", "trepavice"],
+    photo: "/images/obrve.jpg",
+    tint: "#e6d9c8",
+    drop: "/images/kap-3.jpg",
+    note: "Oblik koji prati crte tvog lica.",
     items: ["Oblikovanje obrva", "Laminacija", "Lifting trepavica"],
   },
   {
-    name: "Šminka",
-    text: "Za dan kada te svi fotografišu, ili samo zato što ti se može.",
-    image: "/images/usluga-4.jpg",
+    title: ["Šminka", "za tebe"],
+    photo: "/images/sminka.jpg",
+    tint: "#ecd6d0",
+    drop: "/images/kap-1.jpg",
+    note: "Za dan kada te svi fotografišu, ili samo zato što ti se može.",
     items: ["Dnevna šminka", "Večernja šminka", "Šminka za svadbu"],
   },
-];
-
-// PRIMER: zameniti fotografijama sa Instagrama
-export const gallery = [
-  "/images/galerija-1.jpg",
-  "/images/galerija-2.jpg",
-  "/images/galerija-3.jpg",
-  "/images/galerija-4.jpg",
-  "/images/galerija-5.jpg",
 ];

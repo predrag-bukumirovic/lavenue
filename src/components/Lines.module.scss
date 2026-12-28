@@ -1,0 +1,5 @@
+.line { display: block; overflow: hidden; padding: .28em .06em .2em; margin: -.28em -.06em -.2em;
+  > span { display: block; } }
+.lines[data-state="wait"] .line > span { transform: translateY(135%); }
+.lines[data-state="in"] .line > span { transform: none; transition: transform .95s cubic-bezier(.16, 1, .3, 1); }
+@media (prefers-reduced-motion: reduce) { .lines[data-state] .line > span { transform: none; } }
