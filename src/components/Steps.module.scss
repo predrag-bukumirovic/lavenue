@@ -1,0 +1,7 @@
+@use "../styles/tokens" as *;
+
+.steps { padding: $section $gutter; background: $mist;
+  h2 { @include display; }
+  ol { display: grid; gap: 40px; margin: clamp(40px, 6vw, 80px) 0 0; padding: 0; list-style: none; counter-reset: n; @include up(800px) { grid-template-columns: repeat(3, 1fr); gap: 32px; } }
+  li { counter-increment: n; &::before { content: counter(n); display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: 24px; border-radius: 50%; background: $paper; font: italic 500 1.75rem/1 $serif; } }
+  h3 { margin: 0; font-size: 1.25rem; font-weight: 600; } p { max-width: 34ch; margin: 8px 0 0; color: $ink-soft; overflow-wrap: anywhere; } }

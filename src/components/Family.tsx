@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { family } from "@/content/site";
 import { Lines } from "./Lines";
@@ -7,12 +8,12 @@ export function Family() {
   return (
     <section className={s.family} aria-label="Još iz L'Avenue">
       {family.map((f) => (
-        <a key={f.id} id={f.id} href={f.url} target="_blank" rel="noreferrer">
+        <Link key={f.href} href={f.href}>
           <i><ArrowUpRight size={24} strokeWidth={1.25} aria-hidden /></i>
           <Lines lines={[f.title[0], <em key="e">{f.title[1]}</em>]} />
           <p>{f.text}</p>
-          <span>{f.handle}</span>
-        </a>
+          <span>{f.label}</span>
+        </Link>
       ))}
     </section>
   );

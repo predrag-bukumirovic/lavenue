@@ -1,0 +1,9 @@
+@use "../styles/tokens" as *;
+
+.team { padding: $section $gutter;
+  h2 { @include display; }
+  ul { display: grid; margin: clamp(40px, 6vw, 80px) 0 0; padding: 0; list-style: none; border-top: 1px solid $ink; @include up(900px) { grid-template-columns: repeat(3, 1fr); } }
+  li { display: flex; flex-direction: column; align-items: flex-start; padding: 32px 0 48px; border-bottom: 1px solid $line; @include up(900px) { padding: 32px 32px 48px 0; border: 0; + li { padding-left: 32px; border-left: 1px solid $line; } } }
+  h3 { margin: 0 0 40px; font-size: clamp(2.25rem, 3.4vw, 3.25rem); font-weight: 400; line-height: 1; letter-spacing: -.035em; em { display: block; font-family: $serif; font-weight: 480; } }
+  strong { font-weight: 600; } p { margin: 8px 0 24px; color: $ink-soft; }
+  li > div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; } div > span { font-size: .875rem; padding: 6px 14px; border-radius: 99px; background: $mist; } }

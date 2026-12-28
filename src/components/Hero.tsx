@@ -7,7 +7,7 @@ import s from "./Hero.module.scss";
 
 export function Hero() {
   return (
-    <section className={s.hero} style={{ backgroundImage: `url(${asset("/images/svila.jpg")})` }}>
+    <section className={s.hero} data-hero="full" style={{ backgroundImage: `url(${asset("/images/svila.jpg")})` }}>
       <Silk className={s.silk} />
       <div className={s.copy}>
         <Lines as="h1" lines={[<><em>Lepota</em> ima</>, <>svoju <em>aveniju</em></>]} />

@@ -1,0 +1,11 @@
+@use "../styles/tokens" as *;
+
+.hero { position: relative; color: $paper; }
+.copy { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; min-height: 62svh; padding: 140px $gutter 56px; background: $bronze center / cover;
+  &::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba($cocoa, .34); }
+  h1 { @include display; font-size: clamp(3rem, 7vw, 6.5rem); text-transform: none; }
+  p { max-width: 40ch; margin: 24px 0 0; font-size: 1.125rem; line-height: 1.5; }
+  a { display: inline-flex; align-items: center; align-self: flex-start; gap: 20px; margin-top: 32px; padding: 6px 6px 6px 26px; border-radius: 99px; background: $paper; color: $ink; font-weight: 500; text-decoration: none;
+    i { @include circle(44px); } &:hover i { transform: translateX(3px); } &:focus-visible { outline-color: $paper; } } }
+.split { @include up(900px) { &::after { content: ""; position: absolute; inset: 0 0 auto; height: 170px; background: linear-gradient(rgba($cocoa, .72), rgba($cocoa, .4) 45%, transparent); pointer-events: none; } display: grid; grid-template-columns: 1fr 1fr; .copy { min-height: 78svh; } }
+  img { width: 100%; height: 88vw; object-fit: cover; @include up(900px) { height: 100%; min-height: 0; position: relative; contain: size; } } }

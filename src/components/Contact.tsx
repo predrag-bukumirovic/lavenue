@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowUpRight, Clock, MapPin, Phone } from "lucide-react";
 import { asset } from "@/content/asset";
 import { nav, site } from "@/content/site";
@@ -25,7 +26,7 @@ export function Contact() {
       </div>
       <div className={s.base}>
         <nav aria-label="Meni u podnožju">
-          {nav.map((n) => <a key={n.href} href={n.href}>{n.label}</a>)}
+          {nav.map((n) => <Link key={n.href} href={n.href}>{n.label}</Link>)}
           <a href={site.instagramUrl} target="_blank" rel="noreferrer">Instagram</a>
         </nav>
         <div>

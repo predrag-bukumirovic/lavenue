@@ -1,0 +1,4 @@
+@use "../../styles/tokens" as *;
+
+.info { display: grid; gap: 36px; margin: 0; padding: clamp(56px, 7vw, 104px) $gutter; border-bottom: 1px solid $line; @include up(900px) { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  dt { font: italic 480 2rem/1.1 $serif; letter-spacing: -.03em; margin-bottom: 14px; } dd { margin: 0 0 6px; font-size: 1.0625rem; overflow-wrap: anywhere; } a { text-underline-offset: 5px; } }

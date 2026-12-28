@@ -1,0 +1,7 @@
+@use "../styles/tokens" as *;
+
+.faq { display: grid; gap: 40px; padding: $section $gutter; @include up(900px) { grid-template-columns: 1fr 1.4fr; }
+  h2 { @include display; }
+  details { border-bottom: 1px solid $line; &[open] svg { transform: rotate(45deg); } }
+  summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; font-size: 1.1875rem; font-weight: 500; line-height: 1.3; cursor: pointer; list-style: none; &::-webkit-details-marker { display: none; } svg { flex: none; transition: transform .3s; } }
+  p { max-width: 56ch; margin: 0 0 26px; color: $ink-soft; } }
